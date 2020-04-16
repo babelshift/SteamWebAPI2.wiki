@@ -6,6 +6,7 @@ var playerSummaryData = playerSummaryResponse.Data;
 ```
 
 Here is an example response serialized to JSON. Note that some of these properties depend on your Steam profile being public. 
+
 ```
 {
   "SteamId": 76561197960361544,
@@ -28,4 +29,34 @@ Here is an example response serialized to JSON. Note that some of these properti
   "PlayingGameName": null,
   "PlayingGameId": null
 }
+```
+
+# Get a Player's Friends List
+
+```
+var steamUserInterface = webInterfaceFactory.CreateSteamWebInterface<SteamUser>();
+var friendListResponse = await steamUserInterface.GetFriendsListAsync(76561197960361544);
+var friendList = friendListResponse.Data;
+```
+
+Here is an example response serialized to JSON. Note that this will return a 401 Unauthorized if the player's profile is private.
+
+```
+[
+  {
+    "SteamId": 76561197960461463,
+    "Relationship": "friend",
+    "FriendSince": "1970-01-01T00:00:00"
+  },
+  {
+    "SteamId": 76561197960503439,
+    "Relationship": "friend",
+    "FriendSince": "2014-08-17T02:52:46"
+  },
+  {
+    "SteamId": 76561197960511559,
+    "Relationship": "friend",
+    "FriendSince": "1970-01-01T00:00:00"
+  }
+]
 ```
