@@ -1,7 +1,7 @@
 # Get a Player's Steam Profile
 ```
 var steamUserInterface = webInterfaceFactory.CreateSteamWebInterface<SteamUser>();
-var playerSummaryResponse = await steamInterface.GetPlayerSummaryAsync(<steamIdHere>);
+var playerSummaryResponse = await steamInterface.GetPlayerSummaryAsync(<steam id here>);
 var playerSummaryData = playerSummaryResponse.Data;
 ```
 
@@ -35,7 +35,7 @@ Here is an example response serialized to JSON. Note that some of these properti
 
 ```
 var steamUserInterface = webInterfaceFactory.CreateSteamWebInterface<SteamUser>();
-var friendListResponse = await steamUserInterface.GetFriendsListAsync(76561197960361544);
+var friendListResponse = await steamUserInterface.GetFriendsListAsync(<steam id here>);
 var friendList = friendListResponse.Data;
 ```
 
