@@ -5,7 +5,7 @@ var playerSummaryResponse = await steamInterface.GetPlayerSummaryAsync(<steamIdH
 var playerSummaryData = playerSummaryResponse.Data;
 ```
 
-Here is an example response. Note that some of these properties depend on your Steam profile being public. 
+Here is an example response serialized to JSON. Note that some of these properties depend on your Steam profile being public. 
 ```
 {
   "SteamId": 76561197960361544,
