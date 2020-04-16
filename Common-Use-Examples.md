@@ -5,7 +5,7 @@ var playerSummaryResponse = await steamInterface.GetPlayerSummaryAsync(<steam id
 var playerSummaryData = playerSummaryResponse.Data;
 ```
 
-Here is an example response serialized to JSON. Note that some of these properties depend on your Steam profile being public. 
+Here is an example response serialized to JSON. 
 
 ```
 {
@@ -39,7 +39,9 @@ var friendListResponse = await steamUserInterface.GetFriendsListAsync(<steam id 
 var friendList = friendListResponse.Data;
 ```
 
-Here is an example response serialized to JSON. Note that this will return a 401 Unauthorized if the player's profile is private.
+This will return a 401 Unauthorized if the player's profile is private.
+
+Here is an example response serialized to JSON. 
 
 ```
 [
@@ -58,5 +60,52 @@ Here is an example response serialized to JSON. Note that this will return a 401
     "Relationship": "friend",
     "FriendSince": "1970-01-01T00:00:00"
   }
+]
+```
+
+# Get Player's Owned Games
+
+```
+var steamPlayerInterface = webInterfaceFactory.CreateSteamWebInterface<PlayerService>();
+var ownedGames = await steamPlayerInterface.GetOwnedGamesAsync(<steam id here>, includeAppInfo: true);
+```
+
+* This will return a 401 Unauthorized if the player's profile is private.
+* The second parameter `includeAppInfo` provides more details in the API response (see below).
+* PlaytimeForever is a `TimeSpan` and doesn't serialize naturally to JSON.
+* `ImgIconUrl` and `ImgLogoUrl` used to be URLs but now appear to be image identifiers which are merely part of the following URL structure: `https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/<app_id>/<image_id>.jpg`
+* [Example ImgLogoUrl for Deus Ex: Human Revolution](https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/28050/93705ac83aa363ce6ead3f6aad7fa4292d3cd80f.jpg)
+
+Here is an example response serialized to JSON. 
+
+```
+[
+    {
+      "AppId": 28050,
+      "Name": "Deus Ex: Human Revolution",
+      "PlaytimeForever": "1.06:53:00",
+      "ImgIconUrl": "6c7ccd62c124ae63820e06ed9b24d4559c5b0b1f",
+      "ImgLogoUrl": "93705ac83aa363ce6ead3f6aad7fa4292d3cd80f",
+      "HasCommunityVisibleStats": true,
+      "PlaytimeLastTwoWeeks": null
+    },
+    {
+      "AppId": 105600,
+      "Name": "Terraria",
+      "PlaytimeForever": "04:06:00",
+      "ImgIconUrl": "858961e95fbf869f136e1770d586e0caefd4cfac",
+      "ImgLogoUrl": "783399da7d865b7b5b1560891b1e9463345e8fa9",
+      "HasCommunityVisibleStats": true,
+      "PlaytimeLastTwoWeeks": null
+    },
+    {
+      "AppId": 20920,
+      "Name": "The Witcher 2: Assassins of Kings Enhanced Edition",
+      "PlaytimeForever": "1.02:38:00",
+      "ImgIconUrl": "62dd5c627664df1bcabc47727c7dcd7ccab353e9",
+      "ImgLogoUrl": "f0274a91931ed39f7c69dca9f907ceae6450785c",
+      "HasCommunityVisibleStats": true,
+      "PlaytimeLastTwoWeeks": null
+    }
 ]
 ```
