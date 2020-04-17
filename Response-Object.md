@@ -1,4 +1,4 @@
-Each method returns a SteamWebResponse object which contains the following:
+Each method returns an object that implements `ISteamWebResponse` which contains the following. `T` indicates the type of the model being returned by the interface's method.
 
 | Field              | Type            | Description                                        |
 |--------------------|-----------------|----------------------------------------------------|
