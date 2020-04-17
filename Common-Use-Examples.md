@@ -1,4 +1,4 @@
-# Get a Player's Steam Profile
+## Get a Player's Steam Profile
 ```
 var steamUserInterface = webInterfaceFactory.CreateSteamWebInterface<SteamUser>();
 var playerSummaryResponse = await steamInterface.GetPlayerSummaryAsync(<steam id here>);
@@ -31,7 +31,7 @@ Here is an example response serialized to JSON.
 }
 ```
 
-# Get a Player's Friends List
+## Get a Player's Friends List
 
 ```
 var steamUserInterface = webInterfaceFactory.CreateSteamWebInterface<SteamUser>();
@@ -63,7 +63,7 @@ Here is an example response serialized to JSON.
 ]
 ```
 
-# Get Player's Owned Games
+## Get Player's Owned Games
 
 ```
 var steamPlayerInterface = webInterfaceFactory.CreateSteamWebInterface<PlayerService>();
