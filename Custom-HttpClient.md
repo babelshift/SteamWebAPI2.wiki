@@ -6,5 +6,5 @@ If you don't provide your own `HttpClient`, the library will create a new one on
 HttpClient client = new HttpClient();
 var steamUserInterface = webInterfaceFactory.CreateSteamWebInterface<SteamUser>(client);
 var playerServiceInterface = webInterfaceFactory.CreateSteamWebInterface<PlayerService>(client);
-var csGoServerInterface = webInterfaceFactory.CreateSteamWebInterface<CSGOServer>(client);
+var csGoServerInterface = webInterfaceFactory.CreateSteamWebInterface<CSGOServers>(client);
 ```
